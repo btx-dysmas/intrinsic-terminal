@@ -12,9 +12,9 @@ export const PAL = {
 };
 /** Dark-mode equivalents, each validated against the dark card surface. */
 export const DARK_MAP: Record<string, string> = {
-  "#1A2233": "#E3E8F1", "#4B5568": "#AEB8CA", "#737D91": "#8A96AB", "#A9B1C0": "#5B6780", "#CDD3DE": "#33405A", "#EDF0F5": "#1E2940", "#FFFFFF": "#131B2B",
-  "#B4BAC6": "#4A5468", "#2F5FBF": "#6A80E3", "#0E9B95": "#1FA395", "#C27812": "#C4862A", "#C23F68": "#CF5F83",
-  "#A3B7E3": "#34457A", "#5E83D0": "#5E7ED8", "#2A4E9C": "#9BB2F2", "#1E7F4E": "#4CC38A", "#C0392B": "#F07A70",
+  "#1A2233": "#ECECEC", "#4B5568": "#B9B9B9", "#737D91": "#909090", "#A9B1C0": "#5F5F5F", "#CDD3DE": "#3A3A3A", "#EDF0F5": "#262626", "#FFFFFF": "#1B1B1B",
+  "#B4BAC6": "#4D4D4D", "#2F5FBF": "#D4CBB8", "#0E9B95": "#1FA395", "#C27812": "#C4862A", "#C23F68": "#CF5F83",
+  "#A3B7E3": "#1F4A46", "#5E83D0": "#2F8A83", "#2A4E9C": "#8AD6CB", "#1E7F4E": "#4CC38A", "#C0392B": "#F07A70",
 };
 const A = (hex: string, a: number) => hex + Math.round(a * 255).toString(16).padStart(2, "0").toUpperCase(); // 8-digit hex keeps DARK_MAP working
 export type Fig = { data: any[]; layout: any };
