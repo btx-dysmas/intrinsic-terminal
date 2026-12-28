@@ -21,7 +21,7 @@ function fundIndex() {
 async function fromNport(symbol: string): Promise<LookThrough | null> {
   const series = (await fundIndex()).get(symbol);
   if (!series) return null;
-  const atom = await (await secFetch(`https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${series}&type=NPORT-P&dateb=&owner=include&count=1&output=atom`)).text();
+  const atom = await (await secFetch(`https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${series}&type=NPORT-P&dateb=&owner=include&count=10&output=atom`)).text();
   const index = /<filing-href>(.*?)<\/filing-href>/.exec(atom)?.[1];
   if (!index) return null;
   const page = await (await secFetch(index)).text();
