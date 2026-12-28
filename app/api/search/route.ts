@@ -2,7 +2,7 @@ import { respond } from "@/lib/server/respond";
 import { tickers } from "@/lib/server/sec";
 
 export async function GET(req: Request) {
-  const q = (new URL(req.url).searchParams.get("q") ?? "").trim().toUpperCase();
+  const q = (new URL(req.url).searchParams.get("q") ?? "").slice(0, 80).trim().toUpperCase();
   return respond(async () => {
     if (!q) return [];
     const m = await tickers();

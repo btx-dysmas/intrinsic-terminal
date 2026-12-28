@@ -135,7 +135,7 @@ export async function rss(url: string, limit = 8) {
     title: decode(/<title>([\s\S]*?)<\/title>/.exec(it)?.[1] ?? ""),
     link: decode(/<link>([\s\S]*?)<\/link>/.exec(it)?.[1] ?? ""),
     date: /<pubDate>([\s\S]*?)<\/pubDate>/.exec(it)?.[1] ?? null,
-  }));
+  })).filter((n) => /^https?:\/\//.test(n.link));
 }
 
 export const headlines = (symbol: string) =>
